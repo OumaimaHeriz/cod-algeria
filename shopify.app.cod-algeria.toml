@@ -1,0 +1,18 @@
+client_id = "c268213c9baa4dfc555c45d737ccc4a4"
+name = "COD Algeria"
+application_url = "https://localhost:3457"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+dev_command = "npx remix vite:dev --port 3457"
+
+[webhooks]
+api_version = "2024-10"
+
+[access_scopes]
+scopes = "read_orders,write_orders,read_customers,write_customers,read_products"
+
+[auth]
+redirect_urls = [ "https://localhost:3457/auth/callback" ]

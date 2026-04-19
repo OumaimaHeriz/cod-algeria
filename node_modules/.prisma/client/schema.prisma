@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+}
+
+model CodOrder {
+  id             String   @id @default(cuid())
+  shop           String
+  shopifyOrderId String
+  orderNumber    String
+  customerName   String
+  customerPhone  String
+  customerEmail  String?
+  wilaya         String
+  commune        String?
+  address        String
+  totalAmount    Float
+  codFee         Float    @default(0)
+  status         String   @default("pending")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([shop, shopifyOrderId])
+}
+
+model AppSettings {
+  id             String   @id @default(cuid())
+  shop           String   @unique
+  codFeeDefault  Float    @default(0)
+  minOrderAmount Float    @default(0)
+  maxOrderAmount Float    @default(0)
+  requirePhone   Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model WilayaSetting {
+  id         String   @id @default(cuid())
+  shop       String
+  wilayaCode String
+  wilayaName String
+  codFee     Float    @default(0)
+  enabled    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([shop, wilayaCode])
+}

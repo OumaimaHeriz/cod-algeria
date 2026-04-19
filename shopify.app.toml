@@ -1,0 +1,13 @@
+name = "COD Algeria"
+client_id = ""
+application_url = "https://localhost"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[access_scopes]
+scopes = "read_orders,write_orders,read_customers,write_customers,read_products"
+
+[webhooks]
+api_version = "2024-10"
