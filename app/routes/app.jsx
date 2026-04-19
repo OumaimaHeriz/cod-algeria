@@ -1,6 +1,6 @@
-import { Outlet, useRouteError } from "@remix-run/react";
+import { Outlet, useRouteError, isRouteErrorResponse } from "@remix-run/react";
 import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
-import { authenticate, boundary } from "~/shopify.server";
+import { authenticate } from "~/shopify.server";
 
 export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
 
@@ -14,7 +14,14 @@ export default function App() {
 }
 
 export function ErrorBoundary() {
-  return boundary.error(useRouteError());
+  const error = useRouteError();
+  if (isRouteErrorResponse(error)) {
+    return (
+      <div style={{ padding: 40, fontFamily: "sans-serif" }}>
+        <h1>{error.status} {error.statusText}</h1>
+        <p>{error.data}</p>
+      </div>
+    );
+  }
+  throw error;
 }
-
-export const headers = (headersArgs) => boundary.headers(headersArgs);
